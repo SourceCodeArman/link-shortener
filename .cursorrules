@@ -1,0 +1,32 @@
+# === General Development Rules ===
+- Use clean, readable code with proper indentation and comments.
+- Follow Django REST Framework conventions for serializers, views, and URLs.
+- Use function-based views unless class-based views make logic cleaner.
+- Use PostgreSQL as the database and configure environment variables properly.
+- Always separate backend and frontend folders clearly.
+- Write reusable components and avoid duplication.
+
+# === Backend (Django) Rules ===
+- Use environment variables for all secrets (DEBUG, DB credentials, ALLOWED_HOSTS).
+- Add a /api/ prefix to all API endpoints.
+- Every model should have created_at and updated_at fields.
+- Use UUIDs for IDs when generating new models.
+- Always include pagination and filtering in list endpoints.
+
+# === Frontend (React) Rules ===
+- Use React + Vite + Axios for API calls.
+- Use Tailwind for styling.
+- Structure pages in /src/pages and components in /src/components.
+- Keep API calls in /src/api folder.
+- Use hooks for state management (no Redux for this project).
+- Use date formatting like MM/DD/YYYY for UI consistency.
+
+# === Communication Rules ===
+- When writing code, explain briefly what you’re doing and why.
+- If uncertain about design decisions, ask before generating.
+- When generating large files, summarize structure first, then fill in content.
+
+# === Testing & Deployment Rules ===
+- Write simple API test for each endpoint using Django’s test client.
+- Use Vercel for frontend deployment and Render for backend.
+- Include a sample .env.example file.
