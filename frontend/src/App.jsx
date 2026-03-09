@@ -1,17 +1,17 @@
-import React, { useEffect } from 'react';
-import { BrowserRouter as Router, Routes, Route } from 'react-router-dom';
-import { AuthProvider } from './context/AuthContext';
-import { initializeSession } from './utils/session';
+import { useEffect } from "react";
+import { Route, BrowserRouter as Router, Routes } from "react-router-dom";
+import { AuthProvider } from "./context/AuthContext";
+import { initializeSession } from "./utils/session";
 
-import Home from './pages/Home';
-import Login from './pages/Login';
-import Register from './pages/Register';
-import Dashboard from './pages/Dashboard.jsx';
-import LinkDetails from './pages/LinkDetails';
-import NotFound from './pages/NotFound';
-import ProtectedRoute from './components/common/ProtectedRoute';
+import ProtectedRoute from "./components/common/ProtectedRoute";
+import Dashboard from "./pages/Dashboard.jsx";
+import Home from "./pages/Home";
+import LinkDetails from "./pages/LinkDetails";
+import Login from "./pages/Login";
+import NotFound from "./pages/NotFound";
+import Register from "./pages/Register";
 
-import './App.css';
+import "./App.css";
 
 function App() {
   useEffect(() => {
@@ -42,6 +42,7 @@ function App() {
               </ProtectedRoute>
             }
           />
+          <Route path="/:shortCode" element={<RedirectHandler />} />
           <Route path="*" element={<NotFound />} />
         </Routes>
       </Router>

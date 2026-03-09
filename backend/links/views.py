@@ -126,6 +126,52 @@ def redirect_view(request, short_code):
     return redirect(link.original_url)
 
 
+@api_view(["GET"])
+@permission_classes([AllowAny])
+def resolve_short_code(request, short_code):
+    """
+    Resolve a short code, track the click, and return the original URL.
+    Used by the frontend redirect handler.
+    """
+    try:
+        link = ShortLink.objects.get(short_code=short_code)
+    except ShortLink.DoesNotExist:
+        return Response(
+            {"error": "Short link not found"}, status=status.HTTP_404_NOT_FOUND
+        )
+
+    # Check if link is active
+    if not link.is_active:
+        return Response(
+            {"error": "This link has been disabled"}, status=status.HTTP_403_FORBIDDEN
+        )
+
+    # Check if link has expired
+    if link.expires_at and link.expires_at < timezone.now():
+        return Response({"error": "This link has expired"}, status=status.HTTP_410_GONE)
+
+    # Track the click
+    ip_address = get_client_ip(request)
+    user_agent = request.META.get("HTTP_USER_AGENT", "")
+    referrer = request.META.get("HTTP_REFERER", "")
+
+    ClickAnalytics.objects.create(
+        short_link=link, ip_address=ip_address, user_agent=user_agent, referrer=referrer
+    )
+
+    # Increment click count
+    link.click_count += 1
+    link.save(update_fields=["click_count"])
+
+    return Response(
+        {
+            "id": link.id,
+            "short_code": link.short_code,
+            "original_url": link.original_url,
+        }
+    )
+
+
 @api_view(["POST"])
 @permission_classes([AllowAny])
 def register_view(request):
