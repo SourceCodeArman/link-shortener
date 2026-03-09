@@ -9,6 +9,7 @@ import Home from "./pages/Home";
 import LinkDetails from "./pages/LinkDetails";
 import Login from "./pages/Login";
 import NotFound from "./pages/NotFound";
+import RedirectHandler from "./pages/RedirectHandler";
 import Register from "./pages/Register";
 
 import "./App.css";
