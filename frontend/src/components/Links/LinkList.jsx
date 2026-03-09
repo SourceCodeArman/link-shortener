@@ -1,5 +1,5 @@
 import React from 'react';
-import LinkCard from './LinkCard';
+import LinkCard from './LinkCard.jsx';
 
 const LinkList = ({ links, onDelete, onToggleActive, onEdit, loading }) => {
   if (loading) {
